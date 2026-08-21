@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Life | Poultry Company</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#070707;
+    color:white;
+}
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(5,5,5,.97);
+    border-bottom:1px solid #8b2be2;
+}
+
+.navbar{
+    max-width:1250px;
+    margin:auto;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:bold;
+    letter-spacing:3px;
+    color:#a855f7;
+}
+
+.logo span{
+    color:white;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#a855f7;
+}
+
+.menu-btn{
+    display:none;
+    color:#a855f7;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.hero{
+    min-height:100vh;
+    padding:120px 5% 60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at 50% 40%,#481078 0%,#190027 25%,#070707 65%);
+}
+
+.hero-box{
+    width:100%;
+    max-width:1200px;
+    min-height:650px;
+    border:2px solid #9b30ff;
+    border-radius:30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+    background:
+    linear-gradient(145deg,rgba(42,10,62,.95),rgba(5,5,5,.98));
+    box-shadow:
+    0 0 70px rgba(155,48,255,.3),
+    inset 0 0 70px rgba(155,48,255,.08);
+}
+
+.hero-box:before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:#9b30ff;
+    filter:blur(180px);
+    opacity:.15;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-small{
+    color:#c084fc;
+    font-size:19px;
+    letter-spacing:5px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:100px;
+    letter-spacing:12px;
+    color:#a855f7;
+    text-shadow:
+    0 0 10px #8b2be2,
+    0 0 30px #8b2be2,
+    0 0 60px rgba(168,85,247,.6);
+    margin-bottom:20px;
+}
+
+.hero h2{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.hero h2 span{
+    color:#a855f7;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    color:#ccc;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.arabic{
+    direction:rtl;
+    color:#c084fc!important;
+    margin-top:10px!important;
+}
+
+.hero-buttons{
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    margin:5px;
+    background:#8b2be2;
+    border:1px solid #bd75ff;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:transparent;
+    color:#c084fc;
+    transform:translateY(-3px);
+}
+
+section{
+    padding:100px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-title h2{
+    font-size:42px;
+}
+
+.section-title span{
+    color:#a855f7;
+}
+
+.section-title p{
+    color:#999;
+    margin-top:12px;
+}
+
+.about{
+    background:#0d0d0d;
+}
+
+.about-grid{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    background:#151515;
+    border:1px solid #292929;
+    padding:35px;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.card:hover{
+    border-color:#9b30ff;
+    transform:translateY(-6px);
+}
+
+.card h3{
+    color:#b56cff;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#ccc;
+    line-height:1.8;
+}
+
+.read-more{
+    margin-top:20px;
+}
+
+.products{
+    background:#070707;
+}
+
+.product-controls{
+    max-width:1100px;
+    margin:0 auto 35px;
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.search-box{
+    width:300px;
+    padding:13px 16px;
+    background:#151515;
+    border:1px solid #333;
+    color:white;
+    border-radius:8px;
+    outline:none;
+}
+
+.search-box:focus{
+    border-color:#9b30ff;
+}
+
+.filter-btn{
+    padding:13px 20px;
+    border:1px solid #8b2be2;
+    background:#151515;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+    background:#8b2be2;
+}
+
+.products-grid{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.product{
+    background:#151515;
+    border:1px solid #292929;
+    border-radius:18px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.product:hover{
+    border-color:#9b30ff;
+    transform:translateY(-7px);
+}
+
+.product.hide{
+    display:none;
+}
+
+.product-image{
+    height:190px;
+    background:linear-gradient(135deg,#35104e,#111);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:80px;
+}
+
+.product-info{
+    padding:25px;
+}
+
+.product-info h3{
+    color:#b56cff;
+    margin-bottom:10px;
+}
+
+.product-info p{
+    color:#aaa;
+    line-height:1.6;
+}
+
+.details-btn{
+    margin-top:18px;
+    padding:11px 18px;
+    background:#8b2be2;
+    border:0;
+    border-radius:7px;
+    color:white;
+    cursor:pointer;
+}
+
+.details-btn:hover{
+    background:#a855f7;
+}
+
+.vaccinations{
+    background:#0d0d0d;
+}
+
+.vaccine-container{
+    max-width:1100px;
+    margin:auto;
+    background:#151515;
+    padding:40px;
+    border:1px solid #8b2be2;
+    border-radius:20px;
+}
+
+.vaccine-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.vaccine{
+    background:#0d0d0d;
+    padding:25px;
+    border-left:4px solid #a855f7;
+    border-radius:10px;
+}
+
+.vaccine h3{
+    color:#c084fc;
+    margin-bottom:10px;
+}
+
+.vaccine p{
+    color:#bbb;
+    line-height:1.7;
+}
+
+.vaccine-note{
+    margin-top:25px;
+    padding:20px;
+    background:#25142e;
+    border-radius:10px;
+    color:#ddd;
+    line-height:1.7;
+}
+
+.services{
+    background:#070707;
+}
+
+.services-grid{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.service{
+    background:#151515;
+    border:1px solid #292929;
+    border-radius:18px;
+    padding:35px 25px;
+    text-align:center;
+    transition:.3s;
+}
+
+.service:hover{
+    transform:translateY(-7px);
+    border-color:#a855f7;
+}
+
+.service-icon{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.service h3{
+    color:#b56cff;
+    margin-bottom:12px;
+}
+
+.service p{
+    color:#aaa;
+    line-height:1.7;
+}
+
+.manager{
+    background:#0d0d0d;
+}
+
+.manager-box{
+    max-width:950px;
+    margin:auto;
+    padding:45px;
+    display:flex;
+    align-items:center;
+    gap:35px;
+    background:#151515;
+    border:1px solid #8b2be2;
+    border-radius:20px;
+}
+
+.manager-icon{
+    min-width:150px;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    background:#8b2be2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:65px;
+}
+
+.manager-info h3{
+    font-size:32px;
+}
+
+.manager-info h4{
+    color:#a855f7;
+    margin:10px 0 15px;
+}
+
+.manager-info p{
+    color:#bbb;
+    line-height:1.8;
+}
+
+.contact{
+    background:#070707;
+}
+
+.contact-grid{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.contact-card{
+    background:#151515;
+    padding:30px;
+    border:1px solid #292929;
+    border-radius:15px;
+}
+
+.contact-card h3{
+    color:#b56cff;
+    margin-bottom:15px;
+}
+
+.contact-card p{
+    color:#bbb;
+    line-height:1.8;
+}
+
+form{
+    max-width:1000px;
+    margin:30px auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:15px;
+    background:#111;
+    color:white;
+    border:1px solid #333;
+    border-radius:8px;
+    outline:none;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#9b30ff;
+}
+
+textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+form button{
+    padding:15px;
+    background:#8b2be2;
+    border:0;
+    border-radius:8px;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+form button:hover{
+    background:#a855f7;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:3000;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:600px;
+    background:#151515;
+    border:2px solid #8b2be2;
+    border-radius:18px;
+    padding:35px;
+    position:relative;
+    box-shadow:0 0 50px rgba(139,43,226,.4);
+}
+
+.modal-box h2{
+    color:#b56cff;
+    margin-bottom:15px;
+}
+
+.modal-box p{
+    color:#ccc;
+    line-height:1.8;
+}
+
+.close-modal{
+    position:absolute;
+    top:12px;
+    right:15px;
+    background:transparent;
+    color:white;
+    border:0;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.close-modal:hover{
+    color:#a855f7;
+}
+
+footer{
+    background:#050505;
+    border-top:1px solid #292929;
+    text-align:center;
+    padding:35px;
+    color:#888;
+}
+
+footer span{
+    color:#a855f7;
+}
+
+#topBtn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:48px;
+    height:48px;
+    border:0;
+    border-radius:50%;
+    background:#8b2be2;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    display:none;
+    z-index:1500;
+}
+
+#topBtn:hover{
+    background:#a855f7;
+}
+
+@media(max-width:900px){
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:#080808;
+        padding:25px;
+        display:none;
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .hero h1{
+        font-size:60px;
+        letter-spacing:5px;
+    }
+
+    .about-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .products-grid,
+    .services-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .vaccine-grid{
+        grid-template-columns:1fr;
+    }
+
+    .manager-box{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:75px 5%;
+    }
+
+    .hero{
+        padding:100px 4% 40px;
+    }
+
+    .hero-box{
+        min-height:580px;
+        padding:25px 15px;
+    }
+
+    .hero h1{
+        font-size:43px;
+        letter-spacing:3px;
+    }
+
+    .hero h2{
+        font-size:23px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .products-grid,
+    .services-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+        font-size:34px;
+    }
+
+    .manager-box{
+        padding:30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+    <span>NEW</span> LIFE
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">
+    ☰
+</div>
+
+<ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#vaccinations">Vaccinations</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#manager">Manager</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+
+<section class="hero" id="home">
+
+<div class="hero-box">
+
+<div class="hero-content">
+
+<div class="hero-small">
+    POULTRY • QUALITY • CARE
+</div>
+
+<h1>NEW LIFE</h1>
+
+<h2>
+    Poultry Company <span>•</span> شركة الدواجن
+</h2>
+
+<p>
+    Professional poultry production,
+    animal care, nutrition and quality management.
+</p>
+
+<p class="arabic">
+    الجودة والرعاية تبدأ من هنا
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn" onclick="openSection('products')">
+    Explore Poultry
+</button>
+
+<button class="btn" onclick="openSection('contact')">
+    Contact Us
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="about" id="about">
+
+<div class="section-title">
+
+<h2>
+    About <span>New Life</span>
+</h2>
+
+<p>
+    من نحن؟
+</p>
+
+</div>
+
+<div class="about-grid">
+
+<div class="card">
+
+<h3>
+    Who We Are
+</h3>
+
+<p>
+    New Life is a poultry company focused on
+    professional poultry operations, quality,
+    animal care and continuous improvement.
+</p>
+
+<button class="btn read-more"
+onclick="showAboutDetails()">
+    Read More
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>
+    Our Vision | رؤيتنا
+</h3>
+
+<p>
+    We believe that quality, teamwork,
+    responsibility and good management
+    are important for long-term success.
+</p>
+
+<button class="btn read-more"
+onclick="showVision()">
+    Our Vision
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="products" id="products">
+
+<div class="section-title">
+
+<h2>
+    Our <span>Products</span>
+</h2>
+
+<p>
+    منتجات الدواجن
+</p>
+
+</div>
+
+<div class="product-controls">
+
+<input
+    type="text"
+    id="searchInput"
+    class="search-box"
+    placeholder="Search products..."
+    oninput="searchProducts()"
+>
+
+<button class="filter-btn active"
+onclick="filterProducts('all',this)">
+    All
+</button>
+
+<button class="filter-btn"
+onclick="filterProducts('poultry',this)">
+    Poultry
+</button>
+
+<button class="filter-btn"
+onclick="filterProducts('eggs',this)">
+    Eggs
+</button>
+
+<button class="filter-btn"
+onclick="filterProducts('feed',this)">
+    Feed
+</button>
+
+</div>
+
+
+<div class="products-grid">
+
+<div class="product"
+data-category="poultry"
+data-name="poultry production">
+
+<div class="product-image">
+    🐔
+</div>
+
+<div class="product-info">
+
+<h3>
+    Poultry Production
+</h3>
+
+<p>
+    Professional poultry production
+    with attention to quality and care.
+</p>
+
+<button class="details-btn"
+onclick="showProduct('poultry')">
+    View Details
+</button>
+
+</div>
+
+</div>
+
+
+<div class="product"
+data-category="eggs"
+data-name="egg production">
+
+<div class="product-image">
+    🥚
+</div>
+
+<div class="product-info">
+
+<h3>
+    Egg Production
+</h3>
+
+<p>
+    Quality egg production with
+    responsible handling.
+</p>
+
+<button class="details-btn"
+onclick="showProduct('eggs')">
+    View Details
+</button>
+
+</div>
+
+</div>
+
+
+<div class="product"
+data-category="feed"
+data-name="poultry feed">
+
+<div class="product-image">
+    🌾
+</div>
+
+<div class="product-info">
+
+<h3>
+    Poultry Feed
+</h3>
+
+<p>
+    Nutrition is an important part
+    of healthy poultry production.
+</p>
+
+<button class="details-btn"
+onclick="showProduct('feed')">
+    View Details
+</button>
+
+</div>
+
+</div>
+
+
+<div class="product"
+data-category="poultry"
+data-name="farm care">
+
+<div class="product-image">
+    🏡
+</div>
+
+<div class="product-info">
+
+<h3>
+    Farm Care
+</h3>
+
+<p>
+    Professional farm management
+    and daily poultry care.
+</p>
+
+<button class="details-btn"
+onclick="showProduct('farm')">
+    View Details
+</button>
+
+</div>
+
+</div>
+
+
+<div class="product"
+data-category="eggs"
+data-name="fresh eggs">
+
+<div class="product-image">
+    🥚
+</div>
+
+<div class="product-info">
+
+<h3>
+    Fresh Eggs
+</h3>
+
+<p>
+    Fresh products handled according
+    to quality procedures.
+</p>
+
+<button class="details-btn"
+onclick="showProduct('fresh-eggs')">
+    View Details
+</button>
+
+</div>
+
+</div>
+
+
+<div class="product"
+data-category="feed"
+data-name="nutrition">
+
+<div class="product-image">
+    🌽
+</div>
+
+<div class="product-info">
+
+<h3>
+    Nutrition Solutions
+</h3>
+
+<p>
+    Nutrition planning is an important
+    part of poultry health.
+</p>
+
+<button class="details-btn"
+onclick="showProduct('nutrition')">
+    View Details
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="vaccinations" id="vaccinations">
+
+<div class="section-title">
+
+<h2>
+    Vaccinations <span>| التطعيمات</span>
+</h2>
+
+<p>
+    Poultry health and veterinary care
+</p>
+
+</div>
+
+<div class="vaccine-container">
+
+<div class="vaccine-grid">
+
+<div class="vaccine">
+
+<h3>
+    🛡️ Disease Prevention
+</h3>
+
+<p>
+    Vaccination programs can help protect
+    poultry against important infectious diseases.
+</p>
+
+</div>
+
+<div class="vaccine">
+
+<h3>
+    💉 Vaccination Planning
+</h3>
+
+<p>
+    A vaccination plan depends on the type,
+    age, health condition and production system
+    of the poultry.
+</p>
+
+</div>
+
+<div class="vaccine">
+
+<h3>
+    🩺 Veterinary Follow-up
+</h3>
+
+<p>
+    Regular veterinary monitoring helps detect
+    health problems and supports flock health.
+</p>
+
+</div>
+
+<div class="vaccine">
+
+<h3>
+    🧼 Farm Hygiene
+</h3>
+
+<p>
+    Clean water, hygiene, ventilation and
+    proper management are important for poultry care.
+</p>
+
+</div>
+
+</div>
+
+<div class="vaccine-note">
+
+<strong>
+Important | مهم:
+</strong>
+
+<br><br>
+
+Vaccination schedules and veterinary treatments
+must be selected by a qualified veterinarian
+according to the specific poultry operation,
+local conditions and applicable requirements.
+
+</div>
+
+<br>
+
+<button class="btn"
+onclick="showVaccineInfo()">
+    Learn More About Vaccination
+</button>
+
+</div>
+
+</section>
+
+
+<section class="services" id="services">
+
+<div class="section-title">
+
+<h2>
+    Our <span>Services</span>
+</h2>
+
+<p>
+    خدماتنا
+</p>
+
+</div>
+
+<div class="services-grid">
+
+<div class="service">
+
+<div class="service-icon">
+    🐔
+</div>
+
+<h3>
+    Poultry Production
+</h3>
+
+<p>
+    Professional poultry production
+    and farm management.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="service-icon">
+    🩺
+</div>
+
+<h3>
+    Veterinary Care
+</h3>
+
+<p>
+    Health monitoring and veterinary
+    support for poultry operations.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="service-icon">
+    🌾
+</div>
+
+<h3>
+    Nutrition
+</h3>
+
+<p>
+    Supporting proper nutrition and
+    healthy poultry development.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="service-icon">
+    🚚
+</div>
+
+<h3>
+    Distribution
+</h3>
+
+<p>
+    Organized handling and distribution
+    of company products.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="service-icon">
+    📊
+</div>
+
+<h3>
+    Management
+</h3>
+
+<p>
+    Professional organization and
+    operational management.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="service-icon">
+    🛡️
+</div>
+
+<h3>
+    Quality Control
+</h3>
+
+<p>
+    Focus on quality and responsible
+    production practices.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="manager" id="manager">
+
+<div class="section-title">
+
+<h2>
+    Our <span>Manager</span>
+</h2>
+
+<p>
+    مدير الشركة
+</p>
+
+</div>
+
+<div class="manager-box">
+
+<div class="manager-icon">
+    👨‍💼
+</div>
+
+<div class="manager-info">
+
+<h3>
+    Sameh El Nawawy
+</h3>
+
+<h4>
+    Manager | المدير
+</h4>
+
+<p>
+    Sameh El Nawawy is the Manager at New Life.
+    He is responsible for leadership, organization,
+    teamwork and supporting the company's operations.
+</p>
+
+<p class="arabic">
+    الأستاذ سامح النواوي — مدير شركة New Life
+</p>
+
+<button class="btn"
+onclick="showManagerInfo()">
+    Manager Information
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="contact" id="contact">
+
+<div class="section-title">
+
+<h2>
+    Contact <span>Us</span>
+</h2>
+
+<p>
+    تواصل معنا
+</p>
+
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-card">
+
+<h3>
+    New Life
+</h3>
+
+<p>
+    Poultry Company
+</p>
+
+<p>
+    شركة متخصصة في مجال الدواجن
+</p>
+
+</div>
+
+<div class="contact-card">
+
+<h3>
+    Management
+</h3>
+
+<p>
+    Sameh El Nawawy
+</p>
+
+<p>
+    Manager | المدير
+</p>
+
+</div>
+
+</div>
+
+
+<form id="contactForm"
+onsubmit="sendMessage(event)">
+
+<input
+    type="text"
+    id="name"
+    placeholder="Your Name | اسمك"
+    required
+>
+
+<input
+    type="email"
+    id="email"
+    placeholder="Your Email | البريد الإلكتروني"
+    required
+>
+
+<textarea
+    id="message"
+    placeholder="Your Message | رسالتك"
+    required
+></textarea>
+
+<button type="submit">
+    Send Message | إرسال على WhatsApp
+</button>
+
+</form>
+
+</section>
+
+
+<footer>
+
+<p>
+    © 2026 <span>NEW LIFE</span>
+</p>
+
+<p>
+    Poultry Company | شركة الدواجن
+</p>
+
+</footer>
+
+
+<button id="topBtn" onclick="goTop()">
+    ↑
+</button>
+
+
+<div class="modal" id="modal">
+
+<div class="modal-box">
+
+<button class="close-modal"
+onclick="closeModal()">
+    ×
+</button>
+
+<h2 id="modalTitle">
+    New Life
+</h2>
+
+<p id="modalText">
+    Information
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("active");
+
+}
+
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(function(link){
+
+    link.addEventListener("click",function(){
+
+        document
+        .getElementById("navLinks")
+        .classList.remove("active");
+
+    });
+
+});
+
+
+function openSection(sectionId){
+
+    const section =
+        document.getElementById(sectionId);
+
+    if(section){
+
+        section.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+function openModal(title,text){
+
+    document.getElementById("modalTitle").textContent = title;
+
+    document.getElementById("modalText").innerHTML = text;
+
+    document
+    .getElementById("modal")
+    .classList.add("show");
+
+}
+
+
+function closeModal(){
+
+    document
+    .getElementById("modal")
+    .classList.remove("show");
+
+}
+
+
+document
+.getElementById("modal")
+.addEventListener("click",function(event){
+
+    if(event.target === this){
+        closeModal();
+    }
+
+});
+
+
+function showAboutDetails(){
+
+    openModal(
+        "About New Life",
+        "New Life is focused on professional poultry operations, quality management, animal care, nutrition and responsible production.<br><br>شركة New Life تهتم بمجال الدواجن والجودة والرعاية والإدارة الاحترافية."
+    );
+
+}
+
+
+function showVision(){
+
+    openModal(
+        "Our Vision | رؤيتنا",
+        "Our vision is to develop a professional poultry business that focuses on quality, responsible care, strong teamwork and continuous development.<br><br>رؤيتنا هي بناء شركة قوية واحترافية في مجال الدواجن مع الاهتمام بالجودة والرعاية والتطوير المستمر."
+    );
+
+}
+
+
+function showProduct(type){
+
+    let title = "";
+    let text = "";
+
+    if(type === "poultry"){
+
+        title = "Poultry Production";
+
+        text =
+        "Professional poultry production with attention to animal care, farm management, hygiene and quality procedures.<br><br>إنتاج الدواجن مع الاهتمام بالرعاية والإدارة والجودة.";
+
+    }
+
+    else if(type === "eggs"){
+
+        title = "Egg Production";
+
+        text =
+        "Egg production requires good flock management, proper nutrition, hygiene and regular health monitoring.<br><br>إنتاج البيض يحتاج إلى إدارة جيدة وتغذية مناسبة ونظافة ومتابعة صحية.";
+
+    }
+
+    else if(type === "feed"){
+
+        title = "Poultry Feed";
+
+        text =
+        "Proper nutrition is an important part of poultry production. Feed programs should be selected according to the birds' needs and professional guidance.<br><br>التغذية الجيدة جزء أساسي من إنتاج الدواجن.";
+
+    }
+
+    else if(type === "farm"){
+
+        title = "Farm Care";
+
+        text =
+        "Farm care includes hygiene, ventilation, water management, environmental monitoring and responsible daily operations.<br><br>رعاية المزرعة تشمل النظافة والتهوية والمياه والمتابعة اليومية.";
+
+    }
+
+    else if(type === "fresh-eggs"){
+
+        title = "Fresh Eggs";
+
+        text =
+        "Fresh egg production depends on healthy birds, proper management, hygiene and careful handling.";
+
+    }
+
+    else if(type === "nutrition"){
+
+        title = "Nutrition Solutions";
+
+        text =
+        "Nutrition should be planned according to the age, production stage and health needs of the poultry.";
+
+    }
+
+    openModal(title,text);
+
+}
+
+
+function searchProducts(){
+
+    const input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const products =
+        document.querySelectorAll(".product");
+
+    products.forEach(function(product){
+
+        const name =
+            product
+            .getAttribute("data-name")
+            .toLowerCase();
+
+        if(name.includes(input)){
+
+            product.classList.remove("hide");
+
+        }else{
+
+            product.classList.add("hide");
+
+        }
+
+    });
+
+}
+
+
+function filterProducts(category,button){
+
+    const products =
+        document.querySelectorAll(".product");
+
+    const buttons =
+        document.querySelectorAll(".filter-btn");
+
+    buttons.forEach(function(btn){
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    products.forEach(function(product){
+
+        const productCategory =
+            product.getAttribute("data-category");
+
+        if(category === "all" ||
+           productCategory === category){
+
+            product.classList.remove("hide");
+
+        }else{
+
+            product.classList.add("hide");
+
+        }
+
+    });
+
+}
+
+
+function showVaccineInfo(){
+
+    openModal(
+        "Vaccination | التطعيمات",
+        "Vaccination is one part of poultry health management. The appropriate vaccination program depends on the poultry type, age, health status, production system and local veterinary recommendations.<br><br>التطعيمات جزء من برنامج الرعاية الصحية للدواجن، ويجب أن يحدد الطبيب البيطري البرنامج المناسب حسب نوع وعمر وحالة الدواجن."
+    );
+
+}
+
+
+function showManagerInfo(){
+
+    openModal(
+        "Sameh El Nawawy",
+        "<strong>Position:</strong> Manager<br><strong>Company:</strong> New Life<br><strong>Industry:</strong> Poultry<br><br>Sameh El Nawawy manages company operations and supports leadership, organization, teamwork and development.<br><br>سامح النواوي — مدير شركة New Life."
+    );
+
+}
+
+
+/* WHATSAPP */
+
+function sendMessage(event){
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const message =
+        document.getElementById("message").value.trim();
+
+    if(
+        name === "" ||
+        email === "" ||
+        message === ""
+    ){
+
+        openModal(
+            "Missing Information",
+            "Please complete all fields before sending the message."
+        );
+
+        return;
+
+    }
+
+    const phone = "201112220903";
+
+    const whatsappMessage =
+        "Hello New Life!%0A%0A" +
+        "Name: " +
+        encodeURIComponent(name) +
+        "%0A" +
+        "Email: " +
+        encodeURIComponent(email) +
+        "%0A%0A" +
+        "Message: " +
+        encodeURIComponent(message);
+
+    const whatsappURL =
+        "https://wa.me/" +
+        phone +
+        "?text=" +
+        whatsappMessage;
+
+    window.open(
+        whatsappURL,
+        "_blank"
+    );
+
+}
+
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key === "Escape"){
+        closeModal();
+    }
+
+});
+
+
+window.addEventListener("scroll",function(){
+
+    const topBtn =
+        document.getElementById("topBtn");
+
+    if(window.scrollY > 400){
+        topBtn.style.display = "block";
+    }else{
+        topBtn.style.display = "none";
+    }
+
+});
+
+
+function goTop(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
